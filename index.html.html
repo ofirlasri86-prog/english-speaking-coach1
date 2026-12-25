@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מאמן דיבור ודקדוק באנגלית - סימולציית 45 שניות</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Heebo (Hebrew) & Inter (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        hebrew: ['Heebo', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', sans-serif;
+        }
+        .font-en {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.12); opacity: 0.3; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+        .recording-ring {
+            animation: pulse-ring 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex items-center justify-center shadow-md">
+                    <i data-lucide="mic" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">מאמן דיבור ודקדוק באנגלית</h1>
+                    <p class="text-xs text-slate-500 hidden sm:block">סימולציית מבחן 45 שניות • הגרלת 3 מתוך 6 • משוב AI מפורט</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1 sm:gap-2 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>תרגול ומבחן</span>
+                </button>
+                <button onclick="switchTab('topics')" id="tab-topics" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="list-checks" class="w-4 h-4"></i>
+                    <span>6 הנושאים</span>
+                </button>
+                <button onclick="switchTab('history')" id="tab-history" class="tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    <span>היסטוריית טעויות</span>
+                    <span id="history-badge" class="hidden bg-rose-100 text-rose-700 text-xs px-1.5 py-0.5 rounded-full font-bold">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ========================================= -->
+        <!-- TAB 1: PRACTICE & EXAM SIMULATION STUDIO  -->
+        <!-- ========================================= -->
+        <section id="view-practice" class="space-y-6">
+
+            <!-- Step 1: Exam Simulator Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full mb-2">
+                            שלב 1 מתוך 3
+                        </span>
+                        <h2 class="text-xl font-bold text-slate-900">בחירת נושא לדיבור</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">הגרל 3 נושאים מתוך 6 (בדיוק כמו במבחן האמיתי) ובחר אחד לדבר עליו.</p>
+                    </div>
+                    <button onclick="drawThreeTopics()" class="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold px-5 py-3 rounded-xl shadow-sm transition-all shrink-0">
+                        <i data-lucide="shuffle" class="w-5 h-5"></i>
+                        <span>הגרל 3 נושאים (סימולציית מבחן)</span>
+                    </button>
+                </div>
+
+                <!-- Drawn 3 Topics Grid -->
+                <div id="drawn-topics-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Selected Topic Banner -->
+                <div id="selected-topic-banner" class="hidden mt-5 p-4 rounded-xl bg-gradient-to-l from-indigo-50 to-blue-50 border border-indigo-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0">
+                            <i data-lucide="check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-indigo-700">הנושא שנבחר לתרגול:</div>
+                            <div id="selected-topic-text" class="font-en text-base sm:text-lg font-bold text-slate-900"></div>
+                        </div>
+                    </div>
+                    <button onclick="startPrepTimer()" id="prep-timer-btn" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium px-4 py-2 rounded-lg text-sm transition-all shrink-0">
+                        <i data-lucide="hourglass" class="w-4 h-4"></i>
+                        <span id="prep-timer-label">טיימר הכנה (30 שנ')</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: Speaking & Timer Studio -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mb-2">
+                            שלב 2 מתוך 3
+                        </span>
+                        <h2 class="text-xl font-bold text-slate-900">אולפן הקלטה וטיימר (יעד: 45 שניות)</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">לחץ על המיקרופון והתחל לדבר באנגלית. הדיבור יתומלל אוטומטית וניתן גם לערוך ידנית.</p>
+                    </div>
+                    <div id="mic-status-badge" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-center">
+                        <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        <span>מוכן להקלטה</span>
+                    </div>
+                </div>
+
+                <!-- Browser Compatibility Alert -->
+                <div id="speech-fallback-alert" class="hidden mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm flex items-start gap-3">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-semibold">זיהוי דיבור אוטומטי אינו נתמך בדפדפן זה</p>
+                        <p class="mt-0.5 text-amber-800">להקלטה חיה מהמיקרופון מומלץ להשתמש ב-Google Chrome או Edge. תוכל להקליד או להדביק את התשובה שלך באנגלית ידנית בתיבת הטקסט שלמטה.</p>
+                    </div>
+                </div>
+
+                <!-- Timer + Mic Controls Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+
+                    <!-- Left (RTL Right): Visual Timer -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center p-5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold text-slate-500 mb-2">משך דיבור (יעד: 35–55 שניות)</div>
+                        <div id="timer-display" class="text-5xl font-extrabold font-mono tracking-tight text-slate-800 transition-colors">
+                            00:00
+                        </div>
+
+                        <!-- Progress Bar toward 45s -->
+                        <div class="w-full mt-4">
+                            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden relative">
+                                <!-- Target zone marker (35s to 55s out of 60s bar) -->
+                                <div class="absolute top-0 bottom-0 bg-emerald-200/70" style="left: 58.3%; width: 33.3%;"></div>
+                                <div id="timer-progress" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                            </div>
+                            <div class="flex justify-between text-[11px] text-slate-400 mt-1 font-mono" dir="ltr">
+                                <span>0s</span>
+                                <span class="text-emerald-600 font-semibold">45s</span>
+                                <span>60s</span>
+                            </div>
+                        </div>
+
+                        <div id="timer-feedback" class="mt-3 text-xs font-semibold text-slate-500 text-center">
+                            לחץ על המיקרופון או על הטיימר להתחלה
+                        </div>
+
+                        <!-- Mic Button -->
+                        <div class="relative mt-5 flex items-center gap-4">
+                            <div class="relative">
+                                <div id="mic-pulse-ring" class="hidden absolute inset-0 rounded-full bg-rose-400 recording-ring"></div>
+                                <button id="mic-btn" onclick="toggleRecording()" class="relative z-10 w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center justify-center transition-all active:scale-95" title="התחל / עצור הקלטה">
+                                    <i data-lucide="mic" id="mic-icon" class="w-7 h-7"></i>
+                                </button>
+                            </div>
+                            <button onclick="resetTimerAndText()" class="p-3 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 transition-all" title="אפס טיימר וטקסט">
+                                <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right (RTL Left): Editable English Transcript -->
+                    <div class="lg:col-span-8 flex flex-col h-full">
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="transcript-input" class="text-sm font-semibold text-slate-700 flex items-center gap-1.5">
+                                <i data-lucide="file-text" class="w-4 h-4 text-slate-500"></i>
+                                <span>תמלול התשובה שלך באנגלית (ניתן לעריכה):</span>
+                            </label>
+                            <span id="word-count" class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">0 מילים</span>
+                        </div>
+                        <textarea
+                            id="transcript-input"
+                            rows="7"
+                            class="font-en w-full flex-1 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-4 text-base leading-relaxed text-slate-800 placeholder-slate-400 outline-none transition-all resize-y bg-white"
+                            placeholder="Start speaking by pressing the microphone button, or type/paste your English response here... (e.g., Yesterday I go to the beach with my friends and we has a very good time...)"
+                        ></textarea>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4">
+                            <button onclick="loadSampleText()" class="text-xs text-slate-500 hover:text-indigo-600 font-medium underline underline-offset-4 text-right sm:text-left">
+                                טען טקסט לדוגמה עם טעויות דקדוק (לבדיקה מהירה)
+                            </button>
+                            <button onclick="analyzeGrammar()" id="analyze-btn" class="inline-flex items-center justify-center gap-2 bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] text-white font-bold px-6 py-3 rounded-xl shadow-md transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+                                <i data-lucide="wand-2" class="w-5 h-5"></i>
+                                <span>נתח דקדוק ושפר את הטקסט</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: AI Grammar Feedback Section -->
+            <div id="loading-card" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-10 text-center">
+                <div class="w-12 h-12 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-4"></div>
+                <h3 class="text-lg font-bold text-slate-900">הבינה המלאכותית מנתחת את הדקדוק שלך...</h3>
+                <p class="text-sm text-slate-500 mt-1">בודק זמנים, התאמת נושא-נשוא, מילות יחס, סדר מילים ומכין גרסה משודרגת.</p>
+            </div>
+
+            <div id="feedback-section" class="hidden space-y-6">
+                <!-- Overall Score Card -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                        <div class="flex items-center justify-center shrink-0">
+                            <div id="score-circle" class="w-24 h-24 rounded-full border-8 border-emerald-500 flex flex-col items-center justify-center bg-emerald-50">
+                                <span id="score-value" class="text-3xl font-extrabold text-slate-900">0</span>
+                                <span class="text-[11px] font-semibold text-slate-500">מתוך 100</span>
+                            </div>
+                        </div>
+                        <div class="flex-1">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full mb-2">
+                                שלב 3 מתוך 3 • תוצאות ניתוח דקדוק
+                            </span>
+                            <h2 class="text-xl font-bold text-slate-900 mb-1">הערכה כללית</h2>
+                            <p id="overall-feedback" class="text-slate-700 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error-by-Error Breakdown -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="search-check" class="w-5 h-5 text-rose-500"></i>
+                            <span>פירוט טעויות דקדוק ותיקונים</span>
+                        </h3>
+                        <span id="errors-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700"></span>
+                    </div>
+                    <div id="errors-list" class="space-y-4">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Upgraded / Natural Version -->
+                <div class="bg-gradient-to-br from-indigo-900 to-slate-900 rounded-2xl text-white shadow-lg p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                            <h3 class="text-lg font-bold flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
+                                <span>גרסה משודרגת וטבעית (ל-45 שניות)</span>
+                            </h3>
+                            <p class="text-xs text-slate-300 mt-0.5">האזן להגייה ולאינטונציה הנכונה ונסה לחזור בקול.</p>
+                        </div>
+                        <button onclick="speakUpgradedVersion()" class="inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold px-4 py-2.5 rounded-xl text-sm transition-all shrink-0">
+                            <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            <span>השמע את כל הקטע</span>
+                        </button>
+                    </div>
+                    <div id="upgraded-text" class="font-en bg-white/10 border border-white/15 rounded-xl p-4 sm:p-5 text-base sm:text-lg leading-relaxed text-slate-50">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 2: 6 EXAM TOPICS MANAGER              -->
+        <!-- ========================================= -->
+        <section id="view-topics" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">ניהול 6 הנושאים למבחן</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">ערוך את 6 הנושאים שקיבלת מהמורה. כל שינוי נשמר אוטומטית במכשיר שלך.</p>
+                    </div>
+                    <button onclick="resetDefaultTopics()" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-3.5 py-2 rounded-lg transition-all self-start">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>שחזר דוגמאות</span>
+                    </button>
+                </div>
+
+                <div id="topics-editor-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Populated via JS -->
+                </div>
+
+                <div class="mt-6 flex justify-end">
+                    <button onclick="saveTopicsFromEditor()" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-sm transition-all">
+                        <i data-lucide="save" class="w-4 h-4"></i>
+                        <span>שמור 6 נושאים</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- TAB 3: ERROR LOG / HISTORY                -->
+        <!-- ========================================= -->
+        <section id="view-history" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">היסטוריית טעויות דקדוק</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">מאגר כל הטעויות שתוקנו בתרגולים הקודמים, כדי שתוכל לחזור עליהן לפני המבחן.</p>
+                    </div>
+                    <button onclick="clearHistory()" class="inline-flex items-center gap-1.5 text-sm font-medium text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3.5 py-2 rounded-lg transition-all self-start">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        <span>נקה היסטוריה</span>
+                    </button>
+                </div>
+
+                <div id="history-list" class="space-y-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white py-4 mt-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center text-xs text-slate-400">
+            בהצלחה במבחן הדיבור באנגלית! • נבנה לתרגול ממוקד של 45 שניות ושיפור הדקדוק.
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // STATE & DEFAULTS
+        // ==========================================
+        const DEFAULT_TOPICS = [
+            "What is your favorite hobby? Explain.",
+            "Where was your last vacation? Elaborate.",
+            "What do you do for work now? Elaborate.",
+            "What are your plans for the future?",
+            "What makes a good teacher? Name at least 2 characteristics and explain each.",
+            "Who is your favorite person and why?"
+        ];
+
+        const STORAGE_KEYS = {
+            TOPICS: 'eng_coach_topics_v2',
+            HISTORY: 'eng_coach_history_v1'
+        };
+
+        let topics = loadTopics();
+        let drawnTopics = [];
+        let selectedTopic = "";
+        let errorHistory = loadHistory();
+        let lastUpgradedText = "";
+
+        // Speech Recognition state
+        let recognition = null;
+        let isRecording = false;
+        let finalTranscriptBackup = "";
+
+        // Timer state
+        let speechTimerInterval = null;
+        let elapsedSeconds = 0;
+        let prepTimerInterval = null;
+        let prepSecondsLeft = 30;
+
+        // ==========================================
+        // INITIALIZATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderTopicsEditor();
+            drawThreeTopics();
+            renderHistory();
+            updateHistoryBadge();
+            initSpeechRecognition();
+
+            const textarea = document.getElementById('transcript-input');
+            textarea.addEventListener('input', updateWordCount);
+        });
+
+        function loadTopics() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.TOPICS);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length === 6) return parsed;
+                }
+            } catch (e) {}
+            return [...DEFAULT_TOPICS];
+        }
+
+        function loadHistory() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.HISTORY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        // ==========================================
+        // NAVIGATION & TOASTS
+        // ==========================================
+        function switchTab(tabName) {
+            ['practice', 'topics', 'history'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    btn.className = 'tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-indigo-600 shadow-sm';
+                } else {
+                    btn.className = 'tab-btn flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-slate-900 text-white border-slate-700',
+                success: 'bg-emerald-600 text-white border-emerald-500',
+                warning: 'bg-amber-500 text-white border-amber-400',
+                error: 'bg-rose-600 text-white border-rose-500'
+            };
+            toast.className = `pointer-events-auto border rounded-xl px-4 py-3 text-sm font-medium shadow-lg transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ==========================================
+        // TOPICS MANAGER (6 TOPICS)
+        // ==========================================
+        function renderTopicsEditor() {
+            const list = document.getElementById('topics-editor-list');
+            list.innerHTML = topics.map((topic, i) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <label class="block text-xs font-bold text-slate-500 mb-1.5">נושא ${i + 1}</label>
+                    <input
+                        type="text"
+                        id="topic-input-${i}"
+                        value="${escapeHtml(topic)}"
+                        class="font-en w-full rounded-lg border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 px-3 py-2.5 text-sm font-medium text-slate-800 bg-white outline-none transition-all"
+                        placeholder="Enter exam topic in English..."
+                    >
+                </div>
+            `).join('');
+        }
+
+        function saveTopicsFromEditor() {
+            const updated = [];
+            for (let i = 0; i < 6; i++) {
+                const val = document.getElementById(`topic-input-${i}`).value.trim();
+                updated.push(val || DEFAULT_TOPICS[i]);
+            }
+            topics = updated;
+            try {
+                localStorage.setItem(STORAGE_KEYS.TOPICS, JSON.stringify(topics));
+            } catch (e) {}
+            showToast('6 הנושאים נשמרו בהצלחה!', 'success');
+            drawThreeTopics();
+        }
+
+        function resetDefaultTopics() {
+            topics = [...DEFAULT_TOPICS];
+            try {
+                localStorage.setItem(STORAGE_KEYS.TOPICS, JSON.stringify(topics));
+            } catch (e) {}
+            renderTopicsEditor();
+            drawThreeTopics();
+            showToast('הנושאים שוחזרו לדוגמאות ברירת המחדל', 'info');
+        }
+
+        // ==========================================
+        // EXAM SIMULATION: DRAW 3 OF 6
+        // ==========================================
+        function drawThreeTopics() {
+            const shuffled = [...topics].sort(() => 0.5 - Math.random());
+            drawnTopics = shuffled.slice(0, 3);
+            selectedTopic = "";
+            document.getElementById('selected-topic-banner').classList.add('hidden');
+            renderDrawnTopics();
+        }
+
+        function renderDrawnTopics() {
+            const container = document.getElementById('drawn-topics-container');
+            container.innerHTML = drawnTopics.map((topic, idx) => {
+                const isSelected = selectedTopic === topic;
+                return `
+                    <button
+                        onclick="selectTopic(${idx})"
+                        class="text-right p-4 rounded-xl border-2 transition-all flex flex-col justify-between gap-3 h-full ${
+                            isSelected
+                                ? 'border-indigo-600 bg-indigo-50/70 shadow-sm'
+                                : 'border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50'
+                        }"
+                    >
+                        <div class="flex items-center justify-between w-full">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded-full ${isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                                אפשרות ${idx + 1}
+                            </span>
+                            ${isSelected ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-indigo-600"></i>' : '<i data-lucide="circle" class="w-5 h-5 text-slate-300"></i>'}
+                        </div>
+                        <div class="font-en text-base font-bold text-slate-900 leading-snug w-full">
+                            ${escapeHtml(topic)}
+                        </div>
+                        <span class="text-xs font-medium ${isSelected ? 'text-indigo-700' : 'text-slate-400'}">
+                            ${isSelected ? 'נבחר לתרגול' : 'לחץ לבחירה'}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function selectTopic(idx) {
+            selectedTopic = drawnTopics[idx];
+            renderDrawnTopics();
+            const banner = document.getElementById('selected-topic-banner');
+            document.getElementById('selected-topic-text').textContent = selectedTopic;
+            banner.classList.remove('hidden');
+            showToast('הנושא נבחר! אפשר להתחיל להתכונן או להקליט.', 'info');
+        }
+
+        // ==========================================
+        // TIMERS (PREP 30s & SPEECH 45s)
+        // ==========================================
+        function startPrepTimer() {
+            const label = document.getElementById('prep-timer-label');
+            if (prepTimerInterval) {
+                clearInterval(prepTimerInterval);
+                prepTimerInterval = null;
+                prepSecondsLeft = 30;
+                label.textContent = "טיימר הכנה (30 שנ')";
+                return;
+            }
+            prepSecondsLeft = 30;
+            label.textContent = `התארגנות: ${prepSecondsLeft} שנ' (עצור)`;
+            prepTimerInterval = setInterval(() => {
+                prepSecondsLeft--;
+                if (prepSecondsLeft <= 0) {
+                    clearInterval(prepTimerInterval);
+                    prepTimerInterval = null;
+                    label.textContent = "טיימר הכנה (30 שנ')";
+                    showToast('זמן ההכנה הסתיים! לחץ על המיקרופון והתחל לדבר.', 'warning');
+                } else {
+                    label.textContent = `התארגנות: ${prepSecondsLeft} שנ' (עצור)`;
+                }
+            }, 1000);
+        }
+
+        function startSpeechTimer() {
+            if (speechTimerInterval) clearInterval(speechTimerInterval);
+            speechTimerInterval = setInterval(() => {
+                elapsedSeconds++;
+                updateTimerUI();
+            }, 1000);
+        }
+
+        function stopSpeechTimer() {
+            if (speechTimerInterval) {
+                clearInterval(speechTimerInterval);
+                speechTimerInterval = null;
+            }
+            updateTimerUI();
+        }
+
+        function updateTimerUI() {
+            const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+            const secs = String(elapsedSeconds % 60).padStart(2, '0');
+            const display = document.getElementById('timer-display');
+            const progress = document.getElementById('timer-progress');
+            const feedback = document.getElementById('timer-feedback');
+
+            display.textContent = `${mins}:${secs}`;
+            const pct = Math.min((elapsedSeconds / 60) * 100, 100);
+            progress.style.width = `${pct}%`;
+
+            if (elapsedSeconds === 0) {
+                display.className = 'text-5xl font-extrabold font-mono tracking-tight text-slate-800 transition-colors';
+                progress.className = 'h-full bg-indigo-600 rounded-full transition-all duration-300';
+                feedback.textContent = 'לחץ על המיקרופון או על הטיימר להתחלה';
+                feedback.className = 'mt-3 text-xs font-semibold text-slate-500 text-center';
+            } else if (elapsedSeconds < 35) {
+                display.className = 'text-5xl font-extrabold font-mono tracking-tight text-amber-600 transition-colors';
+                progress.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
+                feedback.textContent = isRecording ? 'ממשיכים... (קצר מדי למבחן של 45 שניות)' : 'קצר מדי — כדאי לכוון ל-35–55 שניות';
+                feedback.className = 'mt-3 text-xs font-semibold text-amber-700 text-center';
+            } else if (elapsedSeconds <= 55) {
+                display.className = 'text-5xl font-extrabold font-mono tracking-tight text-emerald-600 transition-colors';
+                progress.className = 'h-full bg-emerald-500 rounded-full transition-all duration-300';
+                feedback.textContent = 'מעולה! אתה בדיוק בטווח המושלם של המבחן (35–55 שנ\')';
+                feedback.className = 'mt-3 text-xs font-semibold text-emerald-700 text-center';
+            } else {
+                display.className = 'text-5xl font-extrabold font-mono tracking-tight text-rose-600 transition-colors';
+                progress.className = 'h-full bg-rose-500 rounded-full transition-all duration-300';
+                feedback.textContent = 'חרגת מ-55 שניות — כדאי לסכם את הדברים';
+                feedback.className = 'mt-3 text-xs font-semibold text-rose-700 text-center';
+            }
+        }
+
+        function resetTimerAndText() {
+            if (isRecording) toggleRecording();
+            stopSpeechTimer();
+            elapsedSeconds = 0;
+            updateTimerUI();
+            document.getElementById('transcript-input').value = '';
+            updateWordCount();
+            finalTranscriptBackup = '';
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('transcript-input').value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            document.getElementById('word-count').textContent = `${count} מילים`;
+        }
+
+        // ==========================================
+        // WEB SPEECH API (SPEECH-TO-TEXT)
+        // ==========================================
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                document.getElementById('speech-fallback-alert').classList.remove('hidden');
+                const micBtn = document.getElementById('mic-btn');
+                micBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onresult = (event) => {
+                let interimTranscript = '';
+                let finalTranscript = finalTranscriptBackup;
+
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    const transcriptPiece = event.results[i][0].transcript;
+                    if (event.results[i].isFinal) {
+                        finalTranscript += (finalTranscript ? ' ' : '') + transcriptPiece.trim();
+                    } else {
+                        interimTranscript += transcriptPiece;
+                    }
+                }
+                finalTranscriptBackup = finalTranscript;
+                const combined = finalTranscript + (interimTranscript ? ' ' + interimTranscript : '');
+                document.getElementById('transcript-input').value = combined;
+                updateWordCount();
+            };
+
+            recognition.onerror = (event) => {
+                console.warn('Speech recognition error:', event.error);
+                if (event.error === 'not-allowed') {
+                    showToast('נדרשת הרשאה לשימוש במיקרופון בדפדפן.', 'error');
+                    if (isRecording) stopRecordingUI();
+                }
+            };
+
+            recognition.onend = () => {
+                if (isRecording) {
+                    // Restart automatically if user didn't stop
+                    try {
+                        recognition.start();
+                    } catch (e) {}
+                }
+            };
+        }
+
+        function toggleRecording() {
+            if (!recognition) {
+                showToast('זיהוי דיבור לא נתמך בדפדפן זה. ניתן להקליד ידנית.', 'warning');
+                return;
+            }
+
+            if (isRecording) {
+                isRecording = false;
+                try { recognition.stop(); } catch (e) {}
+                stopRecordingUI();
+                stopSpeechTimer();
+            } else {
+                isRecording = true;
+                finalTranscriptBackup = document.getElementById('transcript-input').value.trim();
+                elapsedSeconds = 0;
+                updateTimerUI();
+                startSpeechTimer();
+                startRecordingUI();
+                try {
+                    recognition.start();
+                } catch (e) {
+                    console.error(e);
+                }
+            }
+        }
+
+        function startRecordingUI() {
+            const micBtn = document.getElementById('mic-btn');
+            const pulseRing = document.getElementById('mic-pulse-ring');
+            const badge = document.getElementById('mic-status-badge');
+            micBtn.className = 'relative z-10 w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-lg flex items-center justify-center transition-all active:scale-95';
+            micBtn.innerHTML = '<i data-lucide="square" class="w-6 h-6"></i>';
+            pulseRing.classList.remove('hidden');
+            badge.className = 'inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 self-start sm:self-center';
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-600 animate-pulse"></span><span>מקליט עכשיו (en-US)...</span>';
+            lucide.createIcons();
+        }
+
+        function stopRecordingUI() {
+            const micBtn = document.getElementById('mic-btn');
+            const pulseRing = document.getElementById('mic-pulse-ring');
+            const badge = document.getElementById('mic-status-badge');
+            micBtn.className = 'relative z-10 w-16 h-16 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg flex items-center justify-center transition-all active:scale-95';
+            micBtn.innerHTML = '<i data-lucide="mic" class="w-7 h-7"></i>';
+            pulseRing.classList.add('hidden');
+            badge.className = 'inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-slate-100 text-slate-600 self-start sm:self-center';
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span><span>מוכן להקלטה</span>';
+            lucide.createIcons();
+        }
+
+        function loadSampleText() {
+            if (!selectedTopic) {
+                selectedTopic = drawnTopics[0] || DEFAULT_TOPICS[0];
+                document.getElementById('selected-topic-text').textContent = selectedTopic;
+                document.getElementById('selected-topic-banner').classList.remove('hidden');
+                renderDrawnTopics();
+            }
+            const sample = "Last year I go to Eilat with my family for a vacation. We stayed in a very nice hotel near to the sea. Every morning we was eating big breakfast and then go to swim. My brother don't like hot weather, so he prefer to stay in the room sometimes. I really enjoyed because it help me to relax before my exams.";
+            document.getElementById('transcript-input').value = sample;
+            elapsedSeconds = 42;
+            updateTimerUI();
+            updateWordCount();
+            showToast('נטען טקסט לדוגמה עם טעויות דקדוק נפוצות.', 'info');
+        }
+
+        // ==========================================
+        // GEMINI API GRAMMAR ANALYSIS
+        // ==========================================
+        async function analyzeGrammar() {
+            const text = document.getElementById('transcript-input').value.trim();
+            if (!text || text.length < 10) {
+                showToast('אנא הקלט או הקלד תשובה באנגלית (לפחות משפט אחד) לפני הניתוח.', 'warning');
+                return;
+            }
+            if (isRecording) toggleRecording();
+
+            const btn = document.getElementById('analyze-btn');
+            const loading = document.getElementById('loading-card');
+            const feedbackSection = document.getElementById('feedback-section');
+
+            btn.disabled = true;
+            feedbackSection.classList.add('hidden');
+            loading.classList.remove('hidden');
+            loading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            const topicContext = selectedTopic || "General English speaking topic";
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const systemInstruction = `You are an expert English teacher helping an Israeli high school/college student prepare for a 45-second English speaking exam.
+Focus heavily on GRAMMAR accuracy (tenses, subject-verb agreement, prepositions, articles, word order, plurals).
+Provide ALL explanations and overall feedback in clear, encouraging HEBREW, while keeping the English original/corrected sentences and upgraded speech in natural ENGLISH.
+Return ONLY valid JSON matching the requested schema.`;
+
+            const prompt = `Topic: "${topicContext}"
+Student's transcribed speech (~45 seconds):
+"""
+${text}
+"""
+Please analyze the grammar thoroughly and provide:
+1. A grammar score from 0 to 100.
+2. Brief overall feedback in Hebrew (2-3 sentences).
+3. An array of specific grammar errors found. For each error:
+   - "original": the exact incorrect phrase/sentence from the student's text
+   - "corrected": the grammatically correct English version
+   - "category": short Hebrew label for the grammar rule (e.g., "זמנים (Past Simple)", "התאמת נושא-נשוא", "מילות יחס")
+   - "explanation": clear explanation in Hebrew why it's wrong and how to remember the rule
+4. "upgradedVersion": a natural, fluent, well-structured version of the student's full speech suitable for a 45-second exam.`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            score: { type: "INTEGER" },
+                            overallFeedback: { type: "STRING" },
+                            errors: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        original: { type: "STRING" },
+                                        corrected: { type: "STRING" },
+                                        category: { type: "STRING" },
+                                        explanation: { type: "STRING" }
+                                    },
+                                    required: ["original", "corrected", "category", "explanation"]
+                                }
+                            },
+                            upgradedVersion: { type: "STRING" }
+                        },
+                        required: ["score", "overallFeedback", "errors", "upgradedVersion"]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                const rawJson = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawJson) throw new Error('No response content received from Gemini API');
+
+                const data = JSON.parse(rawJson);
+                renderFeedback(data, topicContext);
+                saveErrorsToHistory(data.errors, topicContext);
+
+            } catch (err) {
+                console.error('Gemini API error:', err);
+                showToast('אירעה שגיאה בניתוח הדקדוק. נסה שוב בעוד רגע.', 'error');
+            } finally {
+                btn.disabled = false;
+                loading.classList.add('hidden');
+            }
+        }
+
+        async function fetchWithBackoff(url, options, retries = 3, delay = 1000) {
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const res = await fetch(url, options);
+                    if (res.ok) return res;
+                    if (res.status !== 429 && res.status < 500) return res;
+                } catch (e) {
+                    if (i === retries - 1) throw e;
+                }
+                await new Promise(r => setTimeout(r, delay * Math.pow(2, i)));
+            }
+            return fetch(url, options);
+        }
+
+        function renderFeedback(data, topic) {
+            const section = document.getElementById('feedback-section');
+            const scoreVal = document.getElementById('score-value');
+            const scoreCircle = document.getElementById('score-circle');
+            const overall = document.getElementById('overall-feedback');
+            const errorsList = document.getElementById('errors-list');
+            const errorsBadge = document.getElementById('errors-count-badge');
+            const upgraded = document.getElementById('upgraded-text');
+
+            const score = Math.max(0, Math.min(100, Number(data.score) || 0));
+            scoreVal.textContent = score;
+            overall.textContent = data.overallFeedback || '';
+            lastUpgradedText = data.upgradedVersion || '';
+            upgraded.textContent = lastUpgradedText;
+
+            // Color code score circle
+            if (score >= 85) {
+                scoreCircle.className = 'w-24 h-24 rounded-full border-8 border-emerald-500 flex flex-col items-center justify-center bg-emerald-50';
+            } else if (score >= 65) {
+                scoreCircle.className = 'w-24 h-24 rounded-full border-8 border-amber-500 flex flex-col items-center justify-center bg-amber-50';
+            } else {
+                scoreCircle.className = 'w-24 h-24 rounded-full border-8 border-rose-500 flex flex-col items-center justify-center bg-rose-50';
+            }
+
+            const errors = Array.isArray(data.errors) ? data.errors : [];
+            errorsBadge.textContent = errors.length === 0 ? 'אין טעויות!' : `${errors.length} תיקונים`;
+
+            if (errors.length === 0) {
+                errorsList.innerHTML = `
+                    <div class="p-6 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-center">
+                        <i data-lucide="trophy" class="w-8 h-8 mx-auto mb-2 text-emerald-600"></i>
+                        <p class="font-bold">כל הכבוד! לא נמצאו טעויות דקדוק משמעותיות.</p>
+                    </div>
+                `;
+            } else {
+                errorsList.innerHTML = errors.map((err, i) => `
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2.5 py-1 rounded-full">
+                                ${escapeHtml(err.category)}
+                            </span>
+                            <button
+                                onclick="speakText(${JSON.stringify(err.corrected).replace(/"/g, '&quot;')})"
+                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-white border border-indigo-200 hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition-all"
+                            >
+                                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                <span>השמע</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="p-3 rounded-lg bg-rose-50 border border-rose-200">
+                                <div class="text-[11px] font-bold text-rose-600 mb-1">מה שנאמר:</div>
+                                <div class="font-en text-sm text-rose-800 line-through">${escapeHtml(err.original)}</div>
+                            </div>
+                            <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                                <div class="text-[11px] font-bold text-emerald-700 mb-1">הגרסה הנכונה:</div>
+                                <div class="font-en text-sm font-semibold text-emerald-900">${escapeHtml(err.corrected)}</div>
+                            </div>
+                        </div>
+
+                        <div class="text-sm text-slate-700 bg-white p-3 rounded-lg border border-slate-200/80 leading-relaxed">
+                            <span class="font-bold text-slate-900">הסבר: </span>${escapeHtml(err.explanation)}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            section.classList.remove('hidden');
+            lucide.createIcons();
+            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ==========================================
+        // TEXT TO SPEECH (window.speechSynthesis)
+        // ==========================================
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('השמעת קול אינה נתמכת בדפדפן זה.', 'warning');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.92;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakUpgradedVersion() {
+            if (lastUpgradedText) {
+                speakText(lastUpgradedText);
+            }
+        }
+
+        // ==========================================
+        // ERROR HISTORY (localStorage)
+        // ==========================================
+        function saveErrorsToHistory(errors, topic) {
+            if (!Array.isArray(errors) || errors.length === 0) return;
+            const dateStr = new Date().toLocaleDateString('he-IL', {
+                day: '2-digit',
+                month: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            const newEntries = errors.map(err => ({
+                id: Date.now() + Math.random(),
+                date: dateStr,
+                topic: topic,
+                original: err.original,
+                corrected: err.corrected,
+                category: err.category,
+                explanation: err.explanation
+            }));
+            errorHistory = [...newEntries, ...errorHistory].slice(0, 50);
+            try {
+                localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(errorHistory));
+            } catch (e) {}
+            renderHistory();
+            updateHistoryBadge();
+        }
+
+        function updateHistoryBadge() {
+            const badge = document.getElementById('history-badge');
+            if (errorHistory.length > 0) {
+                badge.textContent = errorHistory.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('history-list');
+            if (errorHistory.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i data-lucide="clipboard-check" class="w-12 h-12 mx-auto mb-3 opacity-50"></i>
+                        <p class="font-medium text-slate-500">עדיין לא נשמרו טעויות בהיסטוריה.</p>
+                        <p class="text-xs mt-1">כל טעות שתנותח בתרגולים תישמר כאן לחזרה מהירה לפני המבחן.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = errorHistory.map(item => `
+                <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full">${escapeHtml(item.category)}</span>
+                            <span class="text-xs text-slate-500">${escapeHtml(item.date)}</span>
+                        </div>
+                        <button
+                            onclick="speakText(${JSON.stringify(item.corrected).replace(/"/g, '&quot;')})"
+                            class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-white border border-indigo-200 px-2.5 py-1 rounded-lg"
+                        >
+                            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                            <span>השמע</span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="font-en text-sm text-rose-700 bg-rose-50 border border-rose-200 px-3 py-2 rounded-lg line-through">
+                            ${escapeHtml(item.original)}
+                        </div>
+                        <div class="font-en text-sm font-semibold text-emerald-900 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg">
+                            ${escapeHtml(item.corrected)}
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.explanation)}</p>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function clearHistory() {
+            errorHistory = [];
+            try {
+                localStorage.removeItem(STORAGE_KEYS.HISTORY);
+            } catch (e) {}
+            renderHistory();
+            updateHistoryBadge();
+            showToast('היסטוריית הטעויות נוקתה.', 'info');
+        }
+
+        // Utility
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
